@@ -62,6 +62,10 @@
     "singleProjectMode": true,
     "database": {
       "port": 9000
+    },
+    "apphosting": {
+      "port": 5002,
+      "rootDirectory": "./"
     }
   }
 }
