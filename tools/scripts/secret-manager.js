@@ -15,7 +15,7 @@ async function accessSecret(version = 'latest') {
 			throw "Please set the GOOGLE_PROJECT_ID enviroment variabele.";
 		}
 
-		const fullName = `projects/project-kujali/secrets/environment/versions/${version}`;
+		const fullName = `projects/project-kujali-8753e/secrets/environment/versions/${version}`;
 
 		const keyFileLoc = `${__dirname}/../../${process.env.GOOGLE_PROJECT_ID}-secrets.json`;
 		console.log(`Loading keyfile :: ${keyFileLoc}`);
@@ -92,10 +92,10 @@ async function loadSelectedEnvironmentVariables() {
 async function createBankingSecrets() {
 
 	let secretBankingCerts = [
-		{type: 'certificate', path:`projects/project-kujali/secrets/ponto-certificate/versions/latest`},
-		{type: 'certificate', path: `projects/project-kujali/secrets/ponto-certificate-private-key/versions/latest`},
-		{type: 'signature-cert', path: `projects/project-kujali/secrets/ponto-signature-certificate/versions/latest`},
-		{type: 'signature-cert', path: `projects/project-kujali/secrets/ponto-signature-certificate-private-key/versions/latest`}
+		{type: 'certificate', path:`projects/project-kujali-8753e/secrets/ponto-certificate/versions/latest`},
+		{type: 'certificate', path: `projects/project-kujali-8753e/secrets/ponto-certificate-private-key/versions/latest`},
+		{type: 'signature-cert', path: `projects/project-kujali-8753e/secrets/ponto-signature-certificate/versions/latest`},
+		{type: 'signature-cert', path: `projects/project-kujali-8753e/secrets/ponto-signature-certificate-private-key/versions/latest`}
 	]
 
 	const keyFileLoc = `${__dirname}/../../${process.env.GOOGLE_PROJECT_ID}-secrets.json`;
