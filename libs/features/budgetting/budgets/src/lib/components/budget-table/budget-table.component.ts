@@ -1,12 +1,10 @@
-import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild, inject, OnInit, OnDestroy, AfterViewInit } from '@angular/core';
 import { MatTable, MatTableDataSource } from '@angular/material/table';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSort } from '@angular/material/sort';
 import { Router } from '@angular/router';
-
-import { SubSink } from 'subsink';
-import { Observable, tap } from 'rxjs';
+import { BehaviorSubject, Subject, takeUntil } from 'rxjs';
 
 import { Budget, BudgetRecord } from '@app/model/finance/planning/budgets';
 
@@ -20,33 +18,52 @@ import { ChildBudgetsModalComponent } from '../../modals/child-budgets-modal/chi
   styleUrls: ['./budget-table.component.scss'],
 })
 
-export class BudgetTableComponent {
+export class BudgetTableComponent implements OnInit, OnDestroy, AfterViewInit {
 
-  private _sbS = new SubSink();
+  // Injected dependencies
+  private _router$$ = inject(Router);
+  private _dialog = inject(MatDialog);
 
-  @Input() budgets$: Observable<{overview: BudgetRecord[], budgets: any[]}>;
+  // Destroy subject for cleanup
+  private destroy$ = new Subject<void>();
+
+  // Signal-like behavior using BehaviorSubject
+  private _budgets$ = new BehaviorSubject<{overview: BudgetRecord[], budgets: any[]}>({ overview: [], budgets: [] });
+
+  @Input() set budgetsInput(value: {overview: BudgetRecord[], budgets: any[]}) {
+    this._budgets$.next(value || { overview: [], budgets: [] });
+  }
+  get budgets() {
+    return this._budgets$.value;
+  }
+  
   @Input() canPromote = false;
 
   @Output() doPromote: EventEmitter<void> = new EventEmitter();
 
+  // Reactive data source
   dataSource = new MatTableDataSource();
-
   displayedColumns: string[] = ['name', 'status', 'startYear', 'duration', 'actions'];
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild('sort', { static: true }) sort: MatSort;
 
-  overviewBudgets: BudgetRecord[] = [];
+  // Computed-like behavior for overview budgets
+  get overviewBudgets(): BudgetRecord[] {
+    return this.budgets.overview;
+  }
 
-  constructor(private _router$$: Router,
-              private _dialog: MatDialog,
-  ) { }
+  constructor() {
+    // Effect-like behavior using subscription
+    this._budgets$.pipe(
+      takeUntil(this.destroy$)
+    ).subscribe(budgetsData => {
+      this.dataSource.data = budgetsData.budgets;
+    });
+  }
 
   ngOnInit(): void {
-    this._sbS.sink = this.budgets$.pipe(tap((o) => {
-      this.overviewBudgets = o.overview;
-      this.dataSource.data = o.budgets;
-    })).subscribe();
+    // No longer needed - effects handle reactive updates
   }
 
   /** 
@@ -113,6 +130,11 @@ export class BudgetTableComponent {
       minWidth: '600px',
       data: {parent: parent, budgets: children}
     });
+  }
+
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   goToDetail(budgetId: string, action: string) {
