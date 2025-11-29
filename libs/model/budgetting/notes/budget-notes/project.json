@@ -1,0 +1,35 @@
+{
+  "name": "model-budgetting-notes-budget-notes",
+  "$schema": "../../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/model/budgetting/notes/budget-notes/src",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "@nrwl/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/model/budgetting/notes/budget-notes",
+        "tsConfig": "libs/model/budgetting/notes/budget-notes/tsconfig.lib.json",
+        "packageJson": "libs/model/budgetting/notes/budget-notes/package.json",
+        "main": "libs/model/budgetting/notes/budget-notes/src/index.ts",
+        "assets": ["libs/model/budgetting/notes/budget-notes/*.md"]
+      }
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["libs/model/budgetting/notes/budget-notes/**/*.ts"]
+      }
+    },
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "libs/model/budgetting/notes/budget-notes/jest.config.ts",
+        "passWithNoTests": true
+      }
+    }
+  },
+  "tags": []
+}

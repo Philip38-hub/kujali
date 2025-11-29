@@ -317,6 +317,9 @@
       "@iote/state": ["libs/util/iote/state/src/index.ts"],
       "@iote/time": ["libs/util/iote/time/src/index.ts"],
       "@iote/ui-workflows": ["libs/util/iote/ui-workflows/src/index.ts"],
+      "@kujali/model/budgetting/notes/budget-notes": [
+        "libs/model/budgetting/notes/budget-notes/src/index.ts"
+      ],
       "@ngfi/admin-data": ["libs/util/ngfi/admin-data/src/index.ts"],
       "@ngfi/angular": ["libs/util/ngfi/angular/src/index.ts"],
       "@ngfi/firestore-qbuilder": [
